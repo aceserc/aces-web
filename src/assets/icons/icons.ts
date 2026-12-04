@@ -1,16 +1,31 @@
+import arch from "@iconify-icons/logos/archlinux";
+import figma from "@iconify-icons/logos/figma";
+import flutter from "@iconify-icons/logos/flutter";
+import gitlab from "@iconify-icons/logos/gitlab";
+import github from "@iconify-icons/logos/github-icon";
+import java from "@iconify-icons/logos/java";
+import linux from "@iconify-icons/logos/linux-tux";
+import nextjs from "@iconify-icons/logos/nextjs-icon";
+import python from "@iconify-icons/logos/python";
+import react from "@iconify-icons/logos/react";
+import typescript from "@iconify-icons/logos/typescript-icon";
+import ubuntu from "@iconify-icons/logos/ubuntu";
+import vscode from "@iconify-icons/logos/visual-studio-code";
+import cpp from "@iconify-icons/logos/c-plusplus";
+
 export const ICONS = {
-  figma: "https://api.iconify.design/logos:figma.svg",
-  flutter: "https://api.iconify.design/logos:flutter.svg",
-  gitlab: "https://api.iconify.design/logos:gitlab.svg",
-  java: "https://api.iconify.design/logos:java.svg",
-  react: "https://api.iconify.design/logos:react.svg",
-  typescript: "https://api.iconify.design/logos:typescript-icon.svg",
-  vscode: "https://api.iconify.design/logos:visual-studio-code.svg",
-  github: "https://api.iconify.design/logos:github-icon.svg",
-  ubuntu: "https://api.iconify.design/logos:ubuntu.svg",
-  linux: "https://api.iconify.design/logos:linux-tux.svg",
-  python: "https://api.iconify.design/logos:python.svg",
-  cpp: "https://api.iconify.design/logos:c-plusplus.svg",
-  nextjs: "https://api.iconify.design/logos:nextjs-icon.svg",
-  arch: "https://api.iconify.design/logos:archlinux.svg",
+  arch,
+  figma,
+  flutter,
+  gitlab,
+  github,
+  java,
+  linux,
+  nextjs,
+  python,
+  react,
+  typescript,
+  ubuntu,
+  vscode,
+  cpp,
 };

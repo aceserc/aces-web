@@ -7,7 +7,6 @@ import { H1, Paragraph } from "@/components/ui/typography";
 
 const Hero = () => {
   return (
-    <>
       <section id="hero" className="relative overflow-hidden">
         <div className="pointer-events-none absolute inset-0 -z-10 opacity-[0.03]" />
 
@@ -84,7 +83,6 @@ const Hero = () => {
               height={600}
               width={600}
               className="object-contain object-right z-20 animate-in-from-right delay-200 drop-shadow-2xl"
-              fetchPriority="low"
               priority={false}
             />
             <FloatingHeroIcons />
@@ -94,7 +92,6 @@ const Hero = () => {
         {/* Blob decorations */}
         <Image
           src={"/hero-blob.svg"}
-          quality={100}
           height={400}
           width={400}
           alt=""
@@ -103,18 +100,6 @@ const Hero = () => {
           priority={false}
         />
       </section>
-
-      <Image
-        src={"/hero-shade.svg"}
-        quality={100}
-        height={400}
-        width={400}
-        alt=""
-        className="absolute top-0 left-0 -z-10"
-        fetchPriority="low"
-        priority={false}
-      />
-    </>
   );
 };
 

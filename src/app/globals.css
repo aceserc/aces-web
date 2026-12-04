@@ -1,4 +1,3 @@
-
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -17,13 +16,13 @@
   --secondary-foreground: #080808;
   --muted: #f5f5f5;
   --muted-foreground: #525252;
-  --accent: #e2ebff;
-  --accent-foreground: #1e69dc;
+  --accent: #f1ecff;
+  --accent-foreground: #5a1fe0;
   --destructive: #e54b4f;
   --destructive-foreground: #ffffff;
   --border: #e7e7ee;
   --input: #ebebeb;
-  --ring: #000000;
+  --ring: #7033ff;
   --chart-1: #4ac885;
   --chart-2: #7033ff;
   --chart-3: #fd822b;
@@ -36,9 +35,12 @@
   --sidebar-accent: #ebebeb;
   --sidebar-accent-foreground: #000000;
   --sidebar-border: #ebebeb;
-  --sidebar-ring: #000000;
+  --sidebar-ring: #7033ff;
 
-   --font-body: "Bricolage Grotesque", sans-serif;
+  /* Soft brand glow for hero / section backgrounds */
+  --brand-glow: rgba(112, 51, 255, 0.16);
+
+  --font-body: "Bricolage Grotesque", sans-serif;
 
   --radius: 1.4rem;
   --shadow-x: 0px;
@@ -60,7 +62,11 @@
   --shadow-xl:
     0px 2px 3px 0px hsl(0 0% 0% / 0.16), 0px 8px 10px -1px hsl(0 0% 0% / 0.16);
   --shadow-2xl: 0px 2px 3px 0px hsl(0 0% 0% / 0.4);
-  --tracking-normal: -0.025em;
+
+  /* Body text stays neutral; tighter tracking is applied to headings only */
+  --tracking-normal: 0em;
+
+  /* NOTE: 0.27rem makes every spacing/size utility ~8% larger than Tailwind's 0.25rem default */
   --spacing: 0.27rem;
 }
 
@@ -71,14 +77,15 @@
   --card-foreground: #f0f0f0;
   --popover: #222327;
   --popover-foreground: #f0f0f0;
-  --primary: #8c5cff;
+  /* Slightly deeper violet so white button text reaches ~4.8:1 contrast */
+  --primary: #7c4dff;
   --primary-foreground: #ffffff;
   --secondary: #2a2c33;
   --secondary-foreground: #f0f0f0;
   --muted: #2a2c33;
   --muted-foreground: #a0a0a0;
-  --accent: #1e293b;
-  --accent-foreground: #79c0ff;
+  --accent: #251d3f;
+  --accent-foreground: #c9b8ff;
   --destructive: #f87171;
   --destructive-foreground: #ffffff;
   --border: #33353a;
@@ -97,6 +104,9 @@
   --sidebar-accent-foreground: #8c5cff;
   --sidebar-border: #33353a;
   --sidebar-ring: #8c5cff;
+
+  --brand-glow: rgba(140, 92, 255, 0.2);
+
   --radius: 1.4rem;
   --shadow-x: 0px;
   --shadow-y: 2px;
@@ -152,8 +162,8 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-brand-glow: var(--brand-glow);
 
-  /* ✅ Direct values — no CSS variable indirection, Tailwind resolves these at build time */
   --font-body: "Bricolage Grotesque", sans-serif;
   --font-heading: "Unbounded", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
@@ -190,14 +200,36 @@
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
   code, pre, kbd {
     @apply font-mono;
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
   }
 }
 
 @layer override {
   .container {
     @apply mx-auto max-w-none px-4 sm:px-6 2xl:max-w-[1600px];
+  }
+}
+
+/* CSS animations and transitions are disabled for users who ask for reduced motion.
+   Framer Motion ignores this rule, so it is handled separately with <MotionConfig reducedMotion="user">. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
