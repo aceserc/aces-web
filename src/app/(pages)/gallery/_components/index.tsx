@@ -1,90 +1,92 @@
 "use client";
-import { cn } from "@/lib/utils";
-import { useState } from "react";
-import Lightbox from "yet-another-react-lightbox";
-import "yet-another-react-lightbox/styles.css";
-import {
-  Captions,
-  Download,
-  Fullscreen,
-  Thumbnails,
-  Zoom,
-} from "yet-another-react-lightbox/plugins";
-import "yet-another-react-lightbox/plugins/captions.css";
-import "yet-another-react-lightbox/plugins/thumbnails.css";
-import { Images } from "./images";
+import { H1, Paragraph } from "@/components/ui/typography";
+import dynamic from "next/dynamic";
+import { useCallback, useMemo, useState } from "react";
+import { GalleryGrid } from "./gallery-grid";
+import { GalleryTabs } from "./gallery-tabs";
+import type { ImageType } from "./types";
 
-export type ImageType = {
-  url: string;
-  tag: string;
-  title: string;
-  categories: string;
-};
+// Lightbox + its plugins/CSS only download when someone opens an image
+const GalleryLightbox = dynamic(() => import("./gallery-lightbox"), {
+  ssr: false,
+});
+
+export type { ImageType };
+
+const ALL_CATEGORY = "All";
 
 type Props = {
   images: ImageType[];
 };
 
 const Gallery = ({ images }: Props) => {
-  const [index, setIndex] = useState<number>(-1);
-  const [activeCategory, setActiveCategory] = useState<string>("All");
+  const [activeCategory, setActiveCategory] = useState<string>(ALL_CATEGORY);
+  const [index, setIndex] = useState<number>(-1); // -1 = lightbox closed
+  const [lightboxMounted, setLightboxMounted] = useState<boolean>(false);
 
-  const categories = [
-    "All",
-    ...Array.from(new Set(images.map((img) => img.categories).filter(Boolean))),
-  ];
+  const categories = useMemo(
+    () => [
+      ALL_CATEGORY,
+      ...new Set(images.map((img) => img.categories).filter(Boolean)),
+    ],
+    [images],
+  );
 
-  const filteredImages =
-    activeCategory === "All"
-      ? images
-      : images.filter((img) => img.categories === activeCategory);
+  const filteredImages = useMemo(
+    () =>
+      activeCategory === ALL_CATEGORY
+        ? images
+        : images.filter((img) => img.categories === activeCategory),
+    [images, activeCategory],
+  );
+
+  const slides = useMemo(
+    () =>
+      filteredImages.map((image) => ({
+        src: image.url,
+        title: image.title,
+        description: image.categories,
+      })),
+    [filteredImages],
+  );
+
+  const selectCategory = useCallback((category: string) => {
+    setActiveCategory(category);
+    setIndex(-1);
+  }, []);
+
+  const openLightbox = useCallback((i: number) => {
+    setLightboxMounted(true); // loads the lightbox chunk on first open
+    setIndex(i);
+  }, []);
+
+  const closeLightbox = useCallback(() => setIndex(-1), []);
 
   return (
-    <div className="container mt-16">
-      <div className="flex flex-wrap gap-2 mb-8">
-        {categories.map((cat) => (
-          // biome-ignore lint/a11y/useButtonType: <>
-<button
-            key={cat}
-            onClick={() => {
-              setActiveCategory(cat);
-              setIndex(-1);
-            }}
-            className={cn(
-              "px-4 py-1.5 rounded-full text-sm font-medium border transition-all",
-              activeCategory === cat
-                ? "bg-primary text-primary-foreground border-primary"
-                : "bg-muted text-muted-foreground border-muted hover:border-primary hover:text-primary",
-            )}
-          >
-            {cat}
-          </button>
-        ))}
+    <section className="container py-16">
+      <div className="mb-10 text-center">
+        <H1 className="text-3xl md:text-3xl">Our Gallery</H1>
+        <Paragraph className="mt-2 text-md">
+          Moments from our workshops, events, and the ACES community.
+        </Paragraph>
       </div>
 
-      <Images
-        data={filteredImages}
-        onClick={(currentIndex) => setIndex(currentIndex)}
+      <GalleryTabs
+        categories={categories}
+        activeCategory={activeCategory}
+        onSelect={selectCategory}
       />
 
-      <Lightbox
-        plugins={[Captions, Download, Fullscreen, Zoom, Thumbnails]}
-        captions={{
-          showToggle: true,
-          descriptionTextAlign: "end",
-        }}
-        index={index}
-        open={index >= 0}
-        close={() => setIndex(-1)}
-        slides={
-          filteredImages.map((image) => ({
-            src: image?.url,
-            title: image?.title,
-            description: image?.categories,
-          })) || []
-        }
-      />
-    </div>
+      <GalleryGrid images={filteredImages} onOpen={openLightbox} />
+
+      {lightboxMounted && (
+        <GalleryLightbox
+          slides={slides}
+          index={index}
+          onClose={closeLightbox}
+        />
+      )}
+    </section>
   );
 };
 
