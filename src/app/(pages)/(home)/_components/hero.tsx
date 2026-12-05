@@ -54,7 +54,6 @@ const OFFERINGS: readonly OfferingItem[] = [
 ];
 
 const QUICK_LINKS: readonly QuickLink[] = [
-  // Logo file: put techfest-logo.png in your /public folder
   {
     image: "/techfest-logo.png",
     label: "Techfest",
@@ -83,7 +82,7 @@ const Hero = () => {
     <section
       id="hero"
       aria-labelledby="hero-heading"
-      className="relative isolate overflow-hidden"
+      className="relative isolate overflow-hidden py-4 sm:py-8 lg:py-7"
     >
       <div className="container py-3 lg:py-4">
         <div className="grid grid-cols-12 gap-2">
@@ -166,6 +165,20 @@ const Hero = () => {
           </dl>
 
           {/* CTAs */}
+          
+          <Link
+            href="/about"
+            className={cn(
+              ctaButton,
+              "border border-border bg-card text-foreground hover:border-primary/50 hover:bg-muted",
+            )}
+          >
+            Find out more
+            <ArrowRight
+              aria-hidden="true"
+              className={cn(arrow, "group-hover:translate-x-0.5")}
+            />
+          </Link>
           <Link
             href={REGISTER_URL}
             target="_blank"
@@ -183,19 +196,6 @@ const Hero = () => {
                 arrow,
                 "group-hover:-translate-y-0.5 group-hover:translate-x-0.5",
               )}
-            />
-          </Link>
-          <Link
-            href="/about"
-            className={cn(
-              ctaButton,
-              "border border-border bg-card text-foreground hover:border-primary/50 hover:bg-muted",
-            )}
-          >
-            Find out more
-            <ArrowRight
-              aria-hidden="true"
-              className={cn(arrow, "group-hover:translate-x-0.5")}
             />
           </Link>
         </div>
