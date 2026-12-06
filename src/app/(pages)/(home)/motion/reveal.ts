@@ -1,11 +1,12 @@
-export const WRITE = 2.2;
-export const HOLD = 0.25;
+export const FILL = 2;
+export const HOLD = 0.35;
 export const SLIDE = 0.9;
 
 export const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 
-const START = WRITE + HOLD + 0.15;
-const STAGGER = 0.12;
+// Page content starts while the curtain is lifting
+const START = FILL + HOLD - 0.1;
+const STAGGER = 0.1;
 
 export const reveal = (index = 0) => ({
   initial: { opacity: 0, y: 28 },

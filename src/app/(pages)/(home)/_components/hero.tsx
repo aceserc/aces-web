@@ -1,36 +1,31 @@
-import {
-  ArrowRight,
-  ArrowUpRight,
-  GraduationCap,
-  Mail,
-  Trophy,
-} from "lucide-react";
-import Link from "next/link";
-import { H1, Paragraph } from "@/components/ui/typography";
-import { getCollection } from "@/db";
 import type { Committee } from "@/db/types";
+import { H1, Paragraph } from "@/components/ui/typography";
 import { cn } from "@/lib/utils";
 import {
-  arrow,
-  cell,
-  type CommitteeWithAvatar,
   CommitteeLink,
-  ctaButton,
   GithubIcon,
   Offering,
-  type OfferingItem,
-  type QuickLink,
   QuickLinkCard,
   Stat,
+  arrow,
+  cell,
+  ctaButton,
+  type CommitteeWithAvatar,
+  type OfferingItem,
+  type QuickLink,
   type StatItem,
 } from "./hero-static";
+import { getCollection } from "@/db";
 import { HeroVisual } from "./hero-visual";
+import { ArrowRight, ArrowUpRight, GraduationCap, Trophy } from "lucide-react";
+import Link from "next/link";
 
 const REGISTER_URL =
   "https://www.facebook.com/photo?fbid=1170921231880471&set=a.399023259070276";
 const TECHFEST_URL = "https://techfest-aces.vercel.app/";
+const TARANGA_URL = "https://taranga.ioepc.edu.np/";
 const GITHUB_URL = "https://github.com/aceserc";
-const EMAIL_URL = "mailto:aces@ioepc.edu.np";
+// const EMAIL_URL = "mailto:aces@ioepc.edu.np";
 
 const FULL_NAME = "Association of Computer Engineering Students";
 
@@ -60,8 +55,13 @@ const QUICK_LINKS: readonly QuickLink[] = [
     href: TECHFEST_URL,
     external: true,
   },
+  {
+    image: "/taranga-logo.png",
+    label: "Taranga",
+    href: TARANGA_URL,
+    external: true,
+  },
   { icon: GithubIcon, label: "GitHub", href: GITHUB_URL, external: true },
-  { icon: Mail, label: "Email", href: EMAIL_URL },
 ];
 
 const getCommittee = (): CommitteeWithAvatar[] =>
@@ -73,7 +73,6 @@ const getCommittee = (): CommitteeWithAvatar[] =>
         (Number(a.weight) || 0) - (Number(b.weight) || 0),
     )
     .slice(0, 4);
-
 
 const Hero = () => {
   const committee = getCommittee();
@@ -94,14 +93,12 @@ const Hero = () => {
             )}
           >
             <HeroVisual />
-            <Paragraph className="relative z-10 max-w-[38%] text-balance text-sm font-medium leading-snug tracking-tight sm:max-w-[46%] sm:text-base">
+            <Paragraph className="relative z-10 text-balance text-center text-sm font-medium leading-snug tracking-tight sm:max-w-[46%] sm:text-left sm:text-base">
               {FULL_NAME}
             </Paragraph>
-
-            {/* font-body keeps the current look; remove it to use Unbounded (font-heading) */}
             <H1
               id="hero-heading"
-              className="relative z-10 max-w-4xl text-balance font-body text-[clamp(2.25rem,6vw+0.5rem,4.75rem)] font-extrabold leading-[0.95] tracking-tighter"
+              className="relative z-10 max-w-3xl text-balance text-center font-body text-[clamp(2rem,5vw+0.5rem,4rem)] font-extrabold leading-[0.95] tracking-tighter sm:text-left"
             >
               Transform Your Tech Journey with{" "}
               <span className="text-primary">ACES</span>
@@ -165,7 +162,7 @@ const Hero = () => {
           </dl>
 
           {/* CTAs */}
-          
+
           <Link
             href="/about"
             className={cn(
