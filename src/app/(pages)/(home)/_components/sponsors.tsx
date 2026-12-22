@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Marquee from "react-fast-marquee";
+import { Reveal } from "@/components/common/section";
 import {
   Tooltip,
   TooltipContent,
@@ -9,57 +10,72 @@ import {
 } from "@/components/ui/tooltip";
 import { getCollection } from "@/db";
 import type { Sponsor } from "@/db/types";
-import { cn } from "@/lib/utils";
+
+const logoItem =
+  "mx-6 flex items-center opacity-60 grayscale transition-all duration-200 md:mx-8";
 
 const Sponsors = () => {
-  const sponsors = getCollection("sponsors") as Sponsor[];
+  const sponsors = getCollection("sponsors") as Sponsor[] | undefined;
   if (!sponsors || sponsors.length === 0) return null;
 
   return (
     <section
       id="trusted-by"
-      className="flex flex-col gap-4 items-center justify-center container min-h-16 py-8"
+      className="container flex min-h-16 flex-col items-center justify-center gap-4 py-8"
     >
-      <h3 className="text-xl md:text-2xl font-bold">Trusted By</h3>
+      <Reveal>
+        <h2 className="font-mono text-sm font-medium uppercase tracking-widest text-muted-foreground">
+          Trusted by
+        </h2>
+      </Reveal>
 
-      <Marquee
-        gradient
-        gradientWidth={100}
-        autoFill
-        gradientColor="var(--background)"
-        pauseOnHover
-        className="flex items-center justify-center mt-4"
-      >
-        {[...sponsors, ...sponsors, ...sponsors].map((sponsor, i) => (
-          <TooltipProvider key={i}>
-            <Tooltip delayDuration={0}>
-              <TooltipTrigger asChild>
-                <Link
-                  href={sponsor.website ?? "#"}
-                  target="_blank"
-                  className={cn(
-                    "mx-6 md:mx-8 flex items-center opacity-60 hover:opacity-100 transition-opacity duration-200 grayscale hover:grayscale-0",
-                    !sponsor.website && "cursor-default pointer-events-none",
-                  )}
-                >
-                  <Image
-                    src={sponsor.logo}
-                    alt={sponsor.name}
-                    className="object-contain object-center aspect-square h-15 md:h-15 xl:h-20 lg:h-18 w-auto rounded-md"
-                    loading="lazy"
-                    fetchPriority="low"
-                    height={100}
-                    width={100}
-                  />
-                </Link>
-              </TooltipTrigger>
-              <TooltipContent>
-                <p>{sponsor.name}</p>
-              </TooltipContent>
-            </Tooltip>
-          </TooltipProvider>
-        ))}
-      </Marquee>
+      <Reveal className="mt-4 w-full" delay={0.1}>
+        <TooltipProvider>
+          <Marquee
+            gradient
+            gradientWidth={100}
+            autoFill
+            gradientColor="var(--background)"
+            pauseOnHover
+          >
+            {sponsors.map((sponsor) => {
+              const logo = (
+                <Image
+                  src={sponsor.logo}
+                  alt={sponsor.name}
+                  className="aspect-square h-15 w-auto rounded-md object-contain object-center lg:h-18 xl:h-20"
+                  loading="lazy"
+                  fetchPriority="low"
+                  height={100}
+                  width={100}
+                />
+              );
+
+              return (
+                <Tooltip key={sponsor.name} delayDuration={0}>
+                  <TooltipTrigger asChild>
+                    {sponsor.website ? (
+                      <Link
+                        href={sponsor.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`${logoItem} hover:opacity-100 hover:grayscale-0`}
+                      >
+                        {logo}
+                      </Link>
+                    ) : (
+                      <div className={logoItem}>{logo}</div>
+                    )}
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>{sponsor.name}</p>
+                  </TooltipContent>
+                </Tooltip>
+              );
+            })}
+          </Marquee>
+        </TooltipProvider>
+      </Reveal>
     </section>
   );
 };

@@ -1,43 +1,30 @@
 "use client";
 
-const ICONS = [
-  {
-    src: "https://api.iconify.design/logos:python.svg",
-    style: { top: "12%", left: "23%" },
-  },
-  {
-    src: "https://api.iconify.design/logos:react.svg",
-    style: { top: "-2%", left: "67%" },
-  },
-  {
-    src: "https://api.iconify.design/logos:nextjs-icon.svg",
-    style: { top: "32%", right: "2%" },
-  },
-  {
-    src: "https://api.iconify.design/logos:typescript-icon.svg",
-    style: { bottom: "12%", right: "1%" },
-  },
-  {
-    src: "https://api.iconify.design/logos:java.svg",
-    style: { bottom: "5%", left: "30%" },
-  },
+import { Icon } from "@iconify/react/dist/offline";
+import type { CSSProperties } from "react";
+import { ICONS } from "@/assets/icons/icons";
+
+const POSITIONS: { name: keyof typeof ICONS; style: CSSProperties }[] = [
+  { name: "python",     style: { top: "5%", left: "33%" } },
+  { name: "react",      style: { top: "-2%", left: "57%" } },
+  { name: "nextjs",     style: { top: "32%", right: "2%" } },
+  { name: "typescript", style: { bottom: "12%", right: "1%" } },
+  { name: "java",       style: { bottom: "5%", left: "30%" } },
+  { name: "figma",      style: { top: "40%", left: "15%" } },
+  { name: "ubuntu",     style: { top: "1%", right: "10%" } }
 ];
 
-export const FloatingHeroIcons = () => {
-  return (
-    <>
-      {ICONS.map((icon, i) => (
-        <img
-          key={i}
-          src={icon.src}
-          height={40}
-          width={40}
-          alt=""
-          style={icon.style}
-          className="absolute object-contain animate-in delay-300 animate-fade-in zoom-in object-center"
-          fetchPriority="low"
-        />
-      ))}
-    </>
-  );
-};
+export const FloatingHeroIcons = () => (
+  <>
+    {POSITIONS.map(({ name, style }) => (
+      <Icon
+        key={name}
+        icon={ICONS[name]}
+        width={40}
+        height={40}
+        style={style}
+        className="absolute animate-in delay-300 animate-fade-in zoom-in"
+      />
+    ))}
+  </>
+);

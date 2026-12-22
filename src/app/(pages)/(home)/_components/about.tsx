@@ -1,39 +1,37 @@
+import { SectionHeader, Stagger, StaggerItem } from "@/components/common/section";
 import { WHAT_WE_DO } from "@/constants/about";
 
 const About = () => {
   return (
     <section
       id="about"
-      className="container flex flex-col py-16 sm:py-24 items-center gap-3 justify-center"
+      className="container flex flex-col items-center justify-center gap-3 py-16 sm:py-24"
     >
-      <span className="text-center text-muted-foreground text-sm font-medium uppercase tracking-widest">
-        About
-      </span>
-      <h3 className="text-center text-2xl sm:text-3xl lg:text-5xl font-bold leading-tight">
-        What we do?
-      </h3>
-      <p className="text-center text-sm sm:text-base max-w-xl text-muted-foreground mt-2 leading-relaxed">
-        At ACES, IOE Purwanchal Campus, Dharan, we provide training, organize
-        competitions, host podcasts, and conduct an annual Techfest to support
-        the development of Computer Engineering students.
-      </p>
+      <SectionHeader
+        eyebrow="About"
+        title="What we do"
+        description="At ACES, IOE Purwanchal Campus, Dharan, we provide training, organize competitions, host podcasts, and conduct an annual Techfest to support the development of Computer Engineering students."
+      />
 
-      <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
-        {WHAT_WE_DO.map((item, i) => (
-          <div
-            key={i}
-            className="flex flex-col items-start bg-card p-6 rounded-xl border border-border hover:border-primary/30 hover:shadow-md transition-all duration-300 group"
-          >
-            <div className="p-2.5 rounded-lg bg-accent mb-5 transition-colors duration-300 group-hover:bg-primary/10">
-              <item.icon className="h-5 w-5 text-accent-foreground group-hover:text-primary transition-colors duration-300" />
+      <Stagger className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        {WHAT_WE_DO.map((entry) => (
+          <StaggerItem key={entry.title} className="h-full">
+            <div className="group flex h-full flex-col items-start rounded-xl border border-border bg-card p-6 transition-colors duration-300 hover:border-primary/40">
+              <span className="mb-5 grid size-10 place-items-center rounded-lg border border-border text-primary transition-colors duration-300 group-hover:border-primary/40">
+                <entry.icon
+                  className="size-[18px]"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+              </span>
+              <h3 className="mb-2 text-base font-semibold">{entry.title}</h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                {entry.description}
+              </p>
             </div>
-            <h4 className="text-base font-semibold mb-2">{item.title}</h4>
-            <p className="text-muted-foreground text-sm leading-relaxed">
-              {item.description}
-            </p>
-          </div>
+          </StaggerItem>
         ))}
-      </div>
+      </Stagger>
     </section>
   );
 };

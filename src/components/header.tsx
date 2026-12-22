@@ -26,6 +26,10 @@ const HEADER_LINKS = [
     href: "/committee",
   },
   {
+    label: "Techfest",
+    href: "/techfest",
+  },
+  {
     label: "Gallery",
     href: "/gallery",
   },

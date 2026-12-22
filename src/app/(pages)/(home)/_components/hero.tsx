@@ -1,120 +1,203 @@
-"use client";
-import Image from "next/image";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { FloatingHeroIcons } from "./floating-hero-icons";
+import type { Committee } from "@/db/types";
 import { H1, Paragraph } from "@/components/ui/typography";
+import { cn } from "@/lib/utils";
+import {
+  CommitteeLink,
+  GithubIcon,
+  Offering,
+  QuickLinkCard,
+  Stat,
+  arrow,
+  cell,
+  ctaButton,
+  type CommitteeWithAvatar,
+  type OfferingItem,
+  type QuickLink,
+  type StatItem,
+} from "./hero-static";
+import { getCollection } from "@/db";
+import { HeroVisual } from "./hero-visual";
+import { ArrowRight, ArrowUpRight, GraduationCap, Trophy } from "lucide-react";
+import Link from "next/link";
+
+const REGISTER_URL =
+  "https://www.facebook.com/photo?fbid=1170921231880471&set=a.399023259070276";
+const TECHFEST_URL = "https://techfest-aces.vercel.app/";
+const TARANGA_URL = "https://taranga.ioepc.edu.np/";
+const GITHUB_URL = "https://github.com/aceserc";
+// const EMAIL_URL = "mailto:aces@ioepc.edu.np";
+
+const FULL_NAME = "Association of Computer Engineering Students";
+
+const STATS: readonly StatItem[] = [
+  { label: "Members", value: 800 },
+  { label: "Events / year", value: 30 },
+  { label: "Partners", value: 40 },
+];
+
+const OFFERINGS: readonly OfferingItem[] = [
+  {
+    icon: Trophy,
+    title: "Tech fests",
+    text: "Competitions, demos and showcases for students.",
+  },
+  {
+    icon: GraduationCap,
+    title: "Workshops",
+    text: "Hands-on sessions to learn real skills.",
+  },
+];
+
+const QUICK_LINKS: readonly QuickLink[] = [
+  {
+    image: "/techfest-logo.png",
+    label: "Techfest",
+    href: TECHFEST_URL,
+    external: true,
+  },
+  {
+    image: "/taranga-logo.png",
+    label: "Taranga",
+    href: TARANGA_URL,
+    external: true,
+  },
+  { icon: GithubIcon, label: "GitHub", href: GITHUB_URL, external: true },
+];
+
+const getCommittee = (): CommitteeWithAvatar[] =>
+  ((getCollection("committee") as Committee[] | undefined) ?? [])
+    .filter((member): member is CommitteeWithAvatar => Boolean(member.avatar))
+    .sort(
+      (a, b) =>
+        (Number(b.committee) || 0) - (Number(a.committee) || 0) ||
+        (Number(a.weight) || 0) - (Number(b.weight) || 0),
+    )
+    .slice(0, 4);
 
 const Hero = () => {
+  const committee = getCommittee();
+
   return (
-    <>
-      <section id="hero" className="relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 -z-10 opacity-[0.03]" />
-
-        <div className="flex lg:flex-row flex-col text-center lg:text-left items-center gap-10 lg:gap-9 justify-between container mt-10 lg:mt-0">
-          <div className="max-w-xl xl:max-w-2xl flex items-center lg:items-start flex-col gap-5 md:gap-7 px-10">
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-muted/60 backdrop-blur-sm">
-              <span className="uppercase text-[10px] lg:text-xs tracking-widest text-muted-foreground font-medium font-mono">
-                Association of Computer Engineering Students
-              </span>
-            </div>
-
-            <H1
-              style={{ fontFamily: "Bricolage Grotesque" }}
-              className="text-4xl xs:text-5xl md:text-6xl xl:text-7xl font-extrabold leading-[1.05] tracking-tight"
-            >
-              Transform Your Tech Journey with ACES
-            </H1>
-
-            <Paragraph className="text-muted-foreground text-sm sm:text-base leading-relaxed max-w-md">
-              Join the Association of Computer Engineering Students (ACES) and
-              embark on a journey that bridges the gap between academic learning
-              and professional excellence.
+    <section
+      id="hero"
+      aria-labelledby="hero-heading"
+      className="relative isolate overflow-hidden py-4 sm:py-8 lg:py-7"
+    >
+      <div className="container py-3 lg:py-4">
+        <div className="grid grid-cols-12 gap-2">
+          {/* Main card */}
+          <div
+            className={cn(
+              cell,
+              "relative order-1 col-span-12 flex min-h-[420px] flex-col justify-between gap-10 overflow-hidden p-5 sm:min-h-[460px] sm:p-8 lg:order-none lg:col-span-8 lg:min-h-[max(440px,calc(100svh-19rem))] lg:p-10",
+            )}
+          >
+            <HeroVisual />
+            <Paragraph className="relative z-10 text-balance text-center text-sm font-medium leading-snug tracking-tight sm:max-w-[46%] sm:text-left sm:text-base">
+              {FULL_NAME}
             </Paragraph>
+            <H1
+              id="hero-heading"
+              className="relative z-10 max-w-3xl text-balance text-center font-body text-[clamp(2rem,5vw+0.5rem,4rem)] font-extrabold leading-[0.95] tracking-tighter sm:text-left"
+            >
+              Transform Your Tech Journey with{" "}
+              <span className="text-primary">ACES</span>
+            </H1>
+          </div>
 
-            {/* Stats */}
-            <div className="flex items-center w-full max-w-xs">
-              {[
-                { label: "Members", value: "800+" },
-                { label: "Events/Year", value: "30+" },
-                { label: "Partners", value: "40+" },
-              ].map((stat, i) => (
-                <div
-                  key={stat.label}
-                  className={`flex flex-col flex-1 ${
-                    i !== 0 ? "border-l border-border pl-4 ml-4" : ""
-                  }`}
-                >
-                  <span
-                    className="text-xl font-bold"
-                    style={{ fontFamily: "var(--font-body)" }}
-                  >
-                    {stat.value}
-                  </span>
-                  <span className="text-[10px] uppercase tracking-widest text-muted-foreground font-mono">
-                    {stat.label}
-                  </span>
-                </div>
+          {/* Right column */}
+          <div className="order-4 col-span-12 flex flex-col gap-2 lg:order-none lg:col-span-4">
+            <nav aria-label="Quick links" className="grid grid-cols-3 gap-2">
+              {QUICK_LINKS.map((item) => (
+                <QuickLinkCard key={item.label} {...item} />
               ))}
-            </div>
+            </nav>
 
-            {/* CTAs */}
-            <div className="flex gap-5 mt-3 lg:mt-0">
-              <Link href="/about">
-                <Button>Find Out More</Button>
-              </Link>
+            <div
+              className={cn(
+                cell,
+                "flex flex-1 flex-col justify-between gap-6 p-5 sm:gap-8 sm:p-6",
+              )}
+            >
+              {committee.length > 0 ? (
+                <CommitteeLink members={committee} />
+              ) : (
+                <span />
+              )}
 
-              <Button variant="secondary" asChild>
-                <Link
-                  target="_blank"
-                  href="https://www.facebook.com/photo?fbid=1170921231880471&set=a.399023259070276"
-                >
-                  Register Now
-                </Link>
-              </Button>
+              <div className="flex flex-col gap-5">
+                <ul className="flex flex-col gap-3.5">
+                  {OFFERINGS.map((offering) => (
+                    <Offering key={offering.title} {...offering} />
+                  ))}
+                </ul>
+
+                <hr className="border-t border-border" />
+
+                <Paragraph className="text-balance text-lg leading-snug tracking-tight sm:text-xl">
+                  Bridging the gap between{" "}
+                  <strong className="font-medium text-foreground">
+                    academic learning
+                  </strong>{" "}
+                  and{" "}
+                  <strong className="font-medium text-foreground">
+                    professional excellence
+                  </strong>
+                  .
+                </Paragraph>
+              </div>
             </div>
           </div>
 
-          {/* Image area */}
-          <div className="flex-grow flex items-center justify-end relative p-4 lg:min-h-[472px] mt-10">
-            <Image
-              src={"/hero-image.png"}
-              alt="ACES Hero"
-              height={600}
-              width={600}
-              className="object-contain object-right z-20 animate-in-from-right delay-200 drop-shadow-2xl"
-              fetchPriority="low"
-              priority={false}
+          {/* Stats */}
+          <dl
+            className={cn(
+              cell,
+              "order-3 col-span-12 flex items-center divide-x divide-border py-3 lg:order-none lg:col-span-8 lg:h-12 lg:py-0",
+            )}
+          >
+            {STATS.map((stat) => (
+              <Stat key={stat.label} {...stat} />
+            ))}
+          </dl>
+
+          {/* CTAs */}
+
+          <Link
+            href="/about"
+            className={cn(
+              ctaButton,
+              "border border-border bg-card text-foreground hover:border-primary/50 hover:bg-muted",
+            )}
+          >
+            Find out more
+            <ArrowRight
+              aria-hidden="true"
+              className={cn(arrow, "group-hover:translate-x-0.5")}
             />
-            <FloatingHeroIcons />
-          </div>
+          </Link>
+          <Link
+            href={REGISTER_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(
+              ctaButton,
+              "bg-primary font-semibold text-primary-foreground shadow-lg shadow-primary/25 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/30",
+            )}
+          >
+            Register now
+            <span className="sr-only"> (opens in a new tab)</span>
+            <ArrowUpRight
+              aria-hidden="true"
+              className={cn(
+                arrow,
+                "group-hover:-translate-y-0.5 group-hover:translate-x-0.5",
+              )}
+            />
+          </Link>
         </div>
-
-        {/* Blob decorations */}
-        <Image
-          src={"/hero-blob.svg"}
-          quality={100}
-          height={400}
-          width={400}
-          alt=""
-          className="absolute h-[350px] w-[350px] xl:h-[500px] xl:w-[500px] top-0 right-0 -z-10 opacity-0 sm:opacity-80  dark:opacity-0"
-          fetchPriority="low"
-          priority={false}
-        />
-      </section>
-
-      <Image
-        src={"/hero-shade.svg"}
-        quality={100}
-        height={400}
-        width={400}
-        alt=""
-        className="absolute top-0 left-0 -z-10"
-        fetchPriority="low"
-        priority={false}
-      />
-    </>
+      </div>
+    </section>
   );
 };
 

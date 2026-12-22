@@ -3,6 +3,7 @@ import "./globals.css";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "sonner";
+import { MotionProvider } from "@/components/motion/motion-provider";
 import { NextjsTopLoader } from "@/components/ui/nextjs-top-loader";
 import { DEVS_CONTACT_LINKS } from "@/constants/contact-links";
 import {
@@ -13,19 +14,19 @@ import {
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-body",
+  variable: "--font-bricolage",
   display: "swap",
 });
 
 const lexend = Lexend({
   subsets: ["latin"],
-  variable: "--font-heading",
+  variable: "--font-lexend",
   display: "swap",
 });
 
 const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-jetbrains",
   display: "swap",
 });
 
@@ -47,7 +48,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          {children}
+          <MotionProvider>{children}</MotionProvider>
           <NextjsTopLoader />
           <GoogleAnalytics
             gaId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID as string}
